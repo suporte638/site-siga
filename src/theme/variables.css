@@ -1,0 +1,92 @@
+/*
+ * SIGA · Gestão Integrada — design tokens
+ * Paleta extraída do documento "SIGA - Gestão de Atendimento".
+ */
+:root {
+  /* Marca */
+  --siga-navy-900: #0d1a2e;
+  --siga-navy-800: #13233d;
+  --siga-navy-700: #1b3350;
+  --siga-blue-600: #1f5fc4;
+  --siga-blue-500: #337ac0;
+  --siga-blue-300: #7fb0f5;
+  --siga-blue-100: #dce7f8;
+  --siga-orange-500: #d9621c;
+  --siga-orange-100: #fae2d2;
+  --siga-green-600: #0d794f;
+  --siga-green-500: #7ab648;
+  --siga-green-100: #d5f0e2;
+  --siga-yellow-500: #fcaf21;
+  --siga-yellow-100: #fdefc6;
+  --siga-red-600: #b42318;
+
+  /* Neutros */
+  --siga-ink: #13233d;
+  --siga-text: #3e4b5e;
+  --siga-muted: #5e6a7c;
+  --siga-border: #dce1ea;
+  --siga-surface: #ffffff;
+  --siga-bg: #f4f6f9;
+
+  /* Tipografia */
+  --siga-font-display: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --siga-font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --siga-radius-sm: 10px;
+  --siga-radius: 16px;
+  --siga-radius-lg: 24px;
+  --siga-shadow-sm: 0 1px 2px rgb(19 35 61 / 6%), 0 2px 8px rgb(19 35 61 / 5%);
+  --siga-shadow: 0 12px 32px -12px rgb(19 35 61 / 22%), 0 2px 6px rgb(19 35 61 / 6%);
+  --siga-shadow-lg: 0 40px 80px -24px rgb(13 26 46 / 45%);
+  --siga-container: 1200px;
+  --siga-header-h: 72px;
+  --siga-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Ionic */
+  --ion-font-family: var(--siga-font-body);
+  --ion-background-color: var(--siga-bg);
+  --ion-text-color: var(--siga-text);
+
+  --ion-color-primary: #1f5fc4;
+  --ion-color-primary-rgb: 31, 95, 196;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1b54ac;
+  --ion-color-primary-tint: #356fca;
+
+  --ion-color-secondary: #13233d;
+  --ion-color-secondary-rgb: 19, 35, 61;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #111f36;
+  --ion-color-secondary-tint: #2b3950;
+
+  --ion-color-tertiary: #d9621c;
+  --ion-color-tertiary-rgb: 217, 98, 28;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #bf5619;
+  --ion-color-tertiary-tint: #dd7233;
+
+  --ion-color-success: #0d794f;
+  --ion-color-success-rgb: 13, 121, 79;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0b6a46;
+  --ion-color-success-tint: #258661;
+
+  --ion-color-warning: #fcaf21;
+  --ion-color-warning-rgb: 252, 175, 33;
+  --ion-color-warning-contrast: #13233d;
+  --ion-color-warning-contrast-rgb: 19, 35, 61;
+  --ion-color-warning-shade: #de9a1d;
+  --ion-color-warning-tint: #fcb737;
+
+  --ion-color-danger: #b42318;
+  --ion-color-danger-rgb: 180, 35, 24;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e1f15;
+  --ion-color-danger-tint: #bc392f;
+}
