@@ -1,11 +1,11 @@
 import { IonButton, IonHeader, IonIcon, IonMenuToggle, IonToolbar } from '@ionic/react';
-import { menu } from 'ionicons/icons';
+import { logInOutline, menu } from 'ionicons/icons';
 import { motion } from 'motion/react';
 import type { ReactElement } from 'react';
 
 import logoDark from '../assets/brand/logo-dark.png';
 import logoWhite from '../assets/brand/logo-white.png';
-import { nav } from '../data/content';
+import { contact, nav } from '../data/content';
 import { useScroll } from '../lib/scroll';
 
 type Props = { solid: boolean; active: string };
@@ -39,6 +39,19 @@ export default function SiteHeader({ solid, active }: Props): ReactElement {
               </button>
             ))}
           </nav>
+
+          <IonButton
+            className="site-header__login"
+            shape="round"
+            fill="outline"
+            href={contact.supportUrl || undefined}
+            target="_blank"
+            rel="noopener"
+            title="Acesse o sistema de gestão para abrir e acompanhar chamados"
+          >
+            <IonIcon slot="start" icon={logInOutline} />
+            Suporte
+          </IonButton>
 
           <IonButton className="site-header__cta" shape="round" onClick={() => scrollToSection('contato')}>
             Fale com a gente

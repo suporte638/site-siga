@@ -39,7 +39,6 @@ export const nav: NavItem[] = [
   { id: 'filas', label: 'Gestão de Filas' },
   { id: 'resultados', label: 'Resultados' },
   { id: 'aso', label: 'Gestão de ASO' },
-  { id: 'arquitetura', label: 'Arquitetura' },
 ];
 
 export const hero = {
@@ -347,48 +346,35 @@ export const clientExperience = {
 };
 
 /**
- * Contato — preencha para ativar os botões da seção final.
- * Ex.: email: 'contato@empresa.com.br', whatsapp: '5511999999999'
+ * Contato — troque os "xxxx" pelas informações reais.
+ * whatsapp: só dígitos com DDI e DDD (ex.: '5511999999999') — ativa o botão flutuante e o card.
+ * email: ativa o envio do formulário (abre o e-mail do visitante já preenchido).
+ * supportUrl: endereço do sistema de gestão (área de suporte/chamados) usado pelo botão "Login".
  */
 export const contact = {
-  email: '',
-  whatsapp: '',
-  title: 'Agradecemos pela atenção',
-  text: 'Gestão de filas e gestão do ASO em uma única plataforma, integrada ao SOC.',
+  whatsapp: 'xxxx',
+  phone: 'xxxx',
+  email: 'xxxx',
+  address: ['Unidade Praia Grande', 'Av. São Paulo, 707 - Guilhermina', 'CEP: 11701-665'],
+  supportUrl: 'https://kybera.com.br',
+  title: 'Entre em Contato',
+  text: 'Estamos sempre disponíveis para ouvir suas ideias, esclarecer dúvidas e encontrar as melhores soluções para a gestão do seu atendimento.',
+  /** Redes do "Siga-nos" — deixe url vazia para mostrar o ícone sem link. */
+  social: [
+    { network: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/doctorspraiagrande/' },
+    { network: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/doctorspraiagrande/' },
+    { network: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/doctorspraiagrande/' },
+  ],
 };
 
-export const architecture = {
-  title: 'Arquitetura técnica completa',
-  subtitle: 'SOC, camada de integração e plataforma de atendimento SIGA: do check-in à entrega do ASO.',
-  soc: {
-    tag: 'Fonte oficial',
-    title: 'SOC',
-    caption: 'Sistema oficial de SST',
-    items: ['Fichas', 'Exames e resultados', 'ASO e SOCGed'],
-    store: 'Base SOC · oficial',
-  },
-  integration: {
-    tag: 'Integração',
-    title: 'Integração',
-    caption: 'WebService do SOC',
-    items: ['Busca pelo sequencial', 'Status e aptidão', 'Retentativa automática', 'Chave única (ID SOC)'],
-    store: 'int_log · cada troca',
-  },
-  platform: {
-    tag: 'Plataforma SIGA',
-    modules: [
-      {
-        title: 'Atendimento',
-        caption: 'Filas, senhas e salas',
-        items: ['Senha e check-in', 'Chamada e painel', 'Grupos e metas', 'Mapa do paciente'],
-        store: 'Redis · fila ao vivo',
-      },
-      {
-        title: 'Gestão do ASO',
-        caption: 'Controle até a entrega',
-        items: ['Prazo × vencidos', 'Pendências', 'Liberação em lote', 'PDF por e-mail'],
-        store: 'PostgreSQL · histórico',
-      },
-    ],
-  },
+/** Valor ainda não informado (vazio ou "xxxx"). */
+export const isPending = (v: string): boolean => !v || /x{3,}/i.test(v);
+
+/** Convite final, antes do rodapé. */
+export const invite = {
+  eyebrow: 'Gostou do que viu?',
+  title: 'Vamos levar o SIGA para a sua operação.',
+  text: 'Agende uma demonstração e veja, com os seus próprios fluxos, como reduzir filas, ganhar controle sobre o ASO e entregar mais rápido ao seu cliente.',
+  primary: 'Agendar demonstração',
+  secondary: 'Conversar no WhatsApp',
 };
