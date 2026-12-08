@@ -1,12 +1,12 @@
 import { IonButton, IonContent, IonIcon, IonMenu, IonMenuToggle } from '@ionic/react';
 import type { IonMenu as IonMenuType } from '@ionic/react';
-import { close } from 'ionicons/icons';
+import { close, logInOutline } from 'ionicons/icons';
 import { motion } from 'motion/react';
 import { useRef, useState } from 'react';
 import type { ComponentRef, ReactElement } from 'react';
 
 import logoWhite from '../assets/brand/logo-white.png';
-import { nav } from '../data/content';
+import { contact, nav } from '../data/content';
 import { useScroll } from '../lib/scroll';
 
 /** Menu lateral para celular (IonMenu desliza por cima do conteúdo). */
@@ -57,6 +57,18 @@ export default function SiteMenu(): ReactElement {
               </motion.li>
             ))}
           </ul>
+
+          <IonButton
+            className="site-menu__login"
+            expand="block"
+            shape="round"
+            href={contact.supportUrl || undefined}
+            target="_blank"
+            rel="noopener"
+          >
+            <IonIcon slot="start" icon={logInOutline} />
+            Suporte · Abrir chamado
+          </IonButton>
 
           <p className="site-menu__foot">Gestão de filas e gestão do ASO em uma única plataforma.</p>
         </div>

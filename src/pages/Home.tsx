@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 
 import SiteHeader from '../components/SiteHeader';
+import WhatsAppFab from '../components/WhatsAppFab';
 import Hero from '../components/hero/Hero';
-import Architecture from '../components/sections/Architecture';
 import AsoModule from '../components/sections/AsoModule';
 import Closing from '../components/sections/Closing';
+import Contact from '../components/sections/Contact';
+import Invite from '../components/sections/Invite';
 import QueueModule from '../components/sections/QueueModule';
 import Results from '../components/sections/Results';
 import Solution from '../components/sections/Solution';
@@ -37,7 +39,7 @@ export default function Home(): ReactElement {
       },
       { root: scroller, rootMargin: '-45% 0px -50% 0px' },
     );
-    ['topo', ...nav.map((n) => n.id)].forEach((id) => {
+    ['topo', ...nav.map((n) => n.id), 'contato'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
@@ -54,10 +56,12 @@ export default function Home(): ReactElement {
           <QueueModule />
           <Results />
           <AsoModule />
-          <Architecture />
+          <Invite />
+          <Contact />
         </main>
         <Closing />
       </IonContent>
+      <WhatsAppFab />
     </IonPage>
   );
 }
