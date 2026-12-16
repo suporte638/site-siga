@@ -1,8 +1,6 @@
 import { useGSAP } from '@gsap/react';
 import { IonIcon } from '@ionic/react';
 import {
-  callOutline,
-  locationOutline,
   logoFacebook,
   logoInstagram,
   logoLinkedin,
@@ -69,7 +67,6 @@ export default function Contact(): ReactElement {
   const [notice, setNotice] = useState('');
 
   const hasWhatsapp = !isPending(contact.whatsapp);
-  const hasPhone = !isPending(contact.phone);
   const hasEmail = !isPending(contact.email);
 
   useGSAP(
@@ -126,26 +123,8 @@ export default function Contact(): ReactElement {
             >
               {formatWhatsapp(contact.whatsapp)}
             </InfoCard>
-            <InfoCard
-              icon={callOutline}
-              title="Telefone Fixo"
-              href={hasPhone ? `tel:${digits(contact.phone)}` : undefined}
-            >
-              {contact.phone}
-            </InfoCard>
             <InfoCard icon={mailOutline} title="E-mail" href={hasEmail ? `mailto:${contact.email}` : undefined}>
               {contact.email}
-            </InfoCard>
-            <InfoCard
-              icon={locationOutline}
-              title="Localização"
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address.slice(1).join(', '))}`}
-            >
-              {contact.address.map((line, i) => (
-                <span key={i} className="contact-card__line">
-                  {line}
-                </span>
-              ))}
             </InfoCard>
           </div>
 

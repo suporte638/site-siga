@@ -21,7 +21,11 @@ export default function Invite(): ReactElement {
         const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 75%', once: true } });
         tl.from('.invite .eyebrow', { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out' })
           .from('.invite__title', { y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out' }, '<0.1')
-          .from('.invite__text, .invite__actions', { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, '<0.2');
+          .from(
+            '.invite__text, .invite__actions',
+            { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' },
+            '<0.2',
+          );
         gsap.to('.invite__orb', { rotate: 360, duration: 60, repeat: -1, ease: 'none' });
       });
       return () => mm.revert();

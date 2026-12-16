@@ -4,11 +4,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 
-import { featureGroups } from '../../data/content';
-import type { Feature } from '../../data/content';
+import { featureGroups, queueModule } from '../../data/content';
+import type { Feature, FeatureGroup } from '../../data/content';
 import ModuleBanner from '../ModuleBanner';
 import SectionHeading from '../SectionHeading';
 
+import Lifecycle from './Lifecycle';
 import TvPanel from './TvPanel';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -32,7 +33,7 @@ function Screen({ feature }: { feature: Feature }) {
         <span />
         <span />
         <span />
-        <em>siga · {feature.title.toLowerCase()}</em>
+        <em>siga · {(feature.screenLabel ?? feature.title).toLowerCase()}</em>
       </div>
       <div className="screen__view">
         <AnimatePresence mode="popLayout" initial={false}>
@@ -52,27 +53,81 @@ function Screen({ feature }: { feature: Feature }) {
   );
 }
 
+/** Vitrine de telas de uma aba: lista de recursos (quando há mais de um), descrição e tela. */
+function Showcase({ group }: { group: FeatureGroup }) {
+  const [featureIdx, setFeatureIdx] = useState(0);
+  const feature = group.features[featureIdx] ?? group.features[0];
+  const multiple = group.features.length > 1;
+
+  return (
+    <div className="showcase">
+      <div className="showcase__side">
+        {multiple && (
+          <ul className="showcase__list" role="tablist" aria-label={`Recursos de ${group.label}`}>
+            {group.features.map((f, i) => (
+              <li key={f.title}>
+                <button
+                  role="tab"
+                  aria-selected={i === featureIdx}
+                  className={`showcase__item ${i === featureIdx ? 'is-active' : ''}`}
+                  onClick={() => setFeatureIdx(i)}
+                >
+                  <span className="showcase__num">{String(i + 1).padStart(2, '0')}</span>
+                  {f.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={featureIdx}
+            className={`showcase__detail ${multiple ? '' : 'showcase__detail--solo'}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease }}
+          >
+            <h3>{feature.title}</h3>
+            {feature.description && <p className="showcase__desc">{feature.description}</p>}
+            {feature.points && (
+              <ul className="ticks">
+                {feature.points.map((p, i) => (
+                  <motion.li
+                    key={p}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.08 + i * 0.06, duration: 0.4, ease }}
+                  >
+                    <IonIcon icon={checkmarkCircle} />
+                    {p}
+                  </motion.li>
+                ))}
+              </ul>
+            )}
+            {feature.legend && <Legend legend={feature.legend} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="showcase__screen">
+        <Screen feature={feature} />
+      </div>
+    </div>
+  );
+}
+
 export default function QueueModule(): ReactElement {
   const [groupId, setGroupId] = useState(featureGroups[0].id);
-  const [featureIdx, setFeatureIdx] = useState(0);
   const group = featureGroups.find((g) => g.id === groupId)!;
-  const feature = group.features[featureIdx] ?? group.features[0];
-
-  const selectGroup = (id: string) => {
-    setGroupId(id);
-    setFeatureIdx(0);
-  };
 
   return (
     <section id="filas" className="section section--soft">
       <ModuleBanner index={1} title="Gestão de Filas" />
 
       <div className="container">
-        <SectionHeading
-          eyebrow="Recursos"
-          title="Recepção, especialidades e gestão no mesmo fluxo."
-          lead="Explore as telas reais do SIGA."
-        />
+        <SectionHeading eyebrow="Recursos" title={queueModule.title} lead={queueModule.lead} />
 
         <div className="tabs" role="tablist" aria-label="Áreas do módulo">
           {featureGroups.map((g) => (
@@ -81,7 +136,7 @@ export default function QueueModule(): ReactElement {
               role="tab"
               aria-selected={g.id === groupId}
               className={`tabs__tab ${g.id === groupId ? 'is-active' : ''}`}
-              onClick={() => selectGroup(g.id)}
+              onClick={() => setGroupId(g.id)}
             >
               {g.id === groupId && (
                 <motion.span
@@ -96,64 +151,19 @@ export default function QueueModule(): ReactElement {
           ))}
         </div>
 
-        <div className="showcase">
-          <div className="showcase__side">
-            <ul className="showcase__list" role="tablist" aria-label={`Recursos de ${group.label}`}>
-              {group.features.map((f, i) => (
-                <li key={f.title}>
-                  <button
-                    role="tab"
-                    aria-selected={i === featureIdx}
-                    className={`showcase__item ${i === featureIdx ? 'is-active' : ''}`}
-                    onClick={() => setFeatureIdx(i)}
-                  >
-                    <span className="showcase__num">{String(i + 1).padStart(2, '0')}</span>
-                    {f.title}
-                  </button>
-                </li>
-              ))}
-            </ul>
-
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={`${groupId}-${featureIdx}`}
-                className="showcase__detail"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35, ease }}
-              >
-                <h3>{feature.title}</h3>
-                <ul className="ticks">
-                  {feature.points.map((p, i) => (
-                    <motion.li
-                      key={p}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.08 + i * 0.06, duration: 0.4, ease }}
-                    >
-                      <IonIcon icon={checkmarkCircle} />
-                      {p}
-                    </motion.li>
-                  ))}
-                </ul>
-                {feature.legend && <Legend legend={feature.legend} />}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            className="showcase__screen"
-            initial={{ opacity: 0, y: 40, rotateX: 8 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.9, ease }}
+            key={groupId}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease }}
           >
-            <Screen feature={feature} />
+            {group.kind === 'panel' ? <TvPanel /> : <Showcase group={group} />}
           </motion.div>
-        </div>
+        </AnimatePresence>
 
-        <TvPanel />
+        <Lifecycle />
       </div>
     </section>
   );
