@@ -1,68 +1,102 @@
 /**
- * Conteúdo do site — extraído do documento "SIGA - Gestão de Atendimento".
+ * Conteúdo do site — extraído do documento "SIGA - Gestão de Atendimento"
+ * e revisado conforme "Siga-Website_Ajustes".
  * Edite os textos aqui; os componentes apenas os apresentam.
  */
 import {
   analyticsOutline,
+  barChartOutline,
+  businessOutline,
+  calendarOutline,
+  checkmarkDoneOutline,
   documentTextOutline,
   flashOutline,
   footstepsOutline,
   funnelOutline,
   gitMergeOutline,
   gitNetworkOutline,
-  medkitOutline,
-  micOutline,
   peopleOutline,
-  pulseOutline,
+  settingsOutline,
   statsChartOutline,
+  swapHorizontalOutline,
   ticketOutline,
   timeOutline,
+  tvOutline,
+  mapOutline,
 } from 'ionicons/icons';
 
-import acessoFilas from '../assets/screens/acesso-filas.png';
 import alertas from '../assets/screens/alertas.png';
 import chamadaSenhas from '../assets/screens/chamada-senhas.png';
-import cockpit from '../assets/screens/cockpit.png';
 import dashboard from '../assets/screens/dashboard.png';
-import ficha from '../assets/screens/ficha.png';
 import fluxoExames from '../assets/screens/fluxo-exames.png';
 import gestaoTempo from '../assets/screens/gestao-tempo.png';
 import grupos from '../assets/screens/grupos.png';
-import mapa from '../assets/screens/mapa.png';
 import painelTv from '../assets/screens/painel-tv.png';
 import relatorio from '../assets/screens/relatorio.png';
 
-export type NavItem = { id: string; label: string };
+export type NavItem = { id: string; label: string; children?: NavItem[] };
+
+export const modules: NavItem[] = [
+  { id: 'filas', label: 'Gestão de Filas' },
+  { id: 'aso', label: 'Gestão de ASO' },
+  { id: 'agendamento', label: 'Gestão do Agendamento' },
+];
 
 export const nav: NavItem[] = [
+  { id: 'topo', label: 'Página inicial' },
+  { id: 'quem-somos', label: 'Quem Somos' },
   { id: 'solucao', label: 'Solução' },
-  { id: 'filas', label: 'Gestão de Filas' },
-  { id: 'resultados', label: 'Resultados' },
-  { id: 'aso', label: 'Gestão de ASO' },
+  { id: 'modulos', label: 'Módulos', children: modules },
+  { id: 'clientes', label: 'Quem já utiliza' },
 ];
+
+/** Menu "achatado" (submenus no mesmo nível), para celular, rodapé e destaque da seção ativa. */
+export const flatNav: NavItem[] = nav.flatMap((n) => n.children ?? [n]);
 
 export const hero = {
   eyebrow: 'Gestão integrada ao SOC',
-  title: 'Da senha ao último exame, cada etapa visível, registrada e mensurável.',
-  subtitle: 'Gestão de filas e gestão do ASO em uma única plataforma, integrada ao SOC.',
+  title: 'Solução que conecta processos e impulsiona resultados.',
+  subtitle:
+    'Uma plataforma modular que conecta processos, automatiza atividades e transforma indicadores em resultados.',
   tagline: ['Mais visibilidade', 'Menos esforço', 'Mais controle'],
+};
+
+export const about = {
+  title: 'Conectar pessoas, processos e sistemas.',
+  paragraphs: [
+    'O SIGA nasceu com o propósito de simplificar e integrar a gestão operacional de clínicas e empresas de Saúde e Segurança do Trabalho.',
+    'Mais do que automatizar tarefas, nossa proposta é conectar pessoas, processos e sistemas, proporcionando maior controle das atividades, padronização dos fluxos e visibilidade gerencial.',
+    'Acreditamos que uma operação eficiente começa com processos organizados, informações confiáveis e tecnologia que facilite o dia a dia das equipes. Por isso, valorizamos a gestão orientada por indicadores, permitindo acompanhar o desempenho, identificar oportunidades de melhoria e apoiar decisões estratégicas.',
+  ],
+  goal: 'Nosso objetivo é impulsionar a eficiência operacional, transformando dados em inteligência de gestão e processos em resultados.',
+};
+
+export const solution = {
+  title: 'Uma solução modular para a sua operação.',
+  lead: 'O SIGA é uma solução modular, desenvolvida para transformar a gestão operacional de clínicas e empresas de Saúde e Segurança do Trabalho.',
+  intro: 'Composto por módulos que atendem diferentes necessidades da operação, está estruturado em quatro pilares:',
 };
 
 export const pillars = [
   {
     icon: gitNetworkOutline,
-    title: 'Integrado ao SOC',
-    text: 'Ficha e roteiro de exames sem redigitação.',
+    title: 'Processos',
+    text: 'Organização e padronização dos fluxos de trabalho, conectando atividades e equipes.',
   },
   {
-    icon: pulseOutline,
-    title: 'Em tempo real',
-    text: 'Recepção e especialistas sabem onde está cada paciente.',
+    icon: settingsOutline,
+    title: 'Automação',
+    text: 'Redução de atividades manuais e repetitivas, otimizando rotinas e minimizando falhas.',
   },
   {
     icon: statsChartOutline,
-    title: 'Dados para gestão',
-    text: 'Tempos, metas, produtividade e ociosidade por sala e profissional.',
+    title: 'Gestão por indicadores',
+    text: 'Acompanhamento do desempenho por meio de indicadores que apoiam a tomada de decisão.',
+  },
+  {
+    icon: swapHorizontalOutline,
+    title: 'Integração com o SOC',
+    text: 'Conexão com o sistema SOC, promovendo o intercâmbio de informações e maior fluidez nos processos.',
   },
 ];
 
@@ -77,12 +111,22 @@ export const lifecycle = [
 
 export type Feature = {
   title: string;
-  points: string[];
+  /** Texto corrido (usado quando a aba tem uma descrição em vez de tópicos). */
+  description?: string;
+  points?: string[];
   image: string;
+  /** Rótulo da barra da janela; padrão: o título. */
+  screenLabel?: string;
   legend?: { label: string; tone: 'success' | 'warning' | 'danger' | 'neutral' | 'info' }[];
 };
 
-export type FeatureGroup = { id: string; label: string; icon: string; features: Feature[] };
+/** kind 'panel' exibe o Painel de Chamadas em vez da vitrine de telas. */
+export type FeatureGroup = { id: string; label: string; icon: string; kind?: 'panel'; features: Feature[] };
+
+export const queueModule = {
+  title: 'Recepção, roteiro, painel de chamadas e gestão.',
+  lead: 'Tudo conectado em um único fluxo.',
+};
 
 export const featureGroups: FeatureGroup[] = [
   {
@@ -100,67 +144,28 @@ export const featureGroups: FeatureGroup[] = [
           'Ações: chamar, rechamar, não atendido, importar e imprimir ficha.',
         ],
       },
+    ],
+  },
+  {
+    id: 'roteiro',
+    label: 'Roteiro',
+    icon: mapOutline,
+    features: [
       {
-        title: 'Três formas de preencher a ficha',
-        image: ficha,
-        points: [
-          'Busca no SOC: digite o nº sequencial e funcionário, empresa e exames chegam prontos, sem redigitação.',
-          'PDF do ASO: importe o PDF e o sistema lê e preenche os campos sozinho.',
-          'Manual: campos organizados por funcionário, empresa e ASO, mesmo sem integração.',
-        ],
-      },
-      {
-        title: 'Mapa do atendimento',
-        image: mapa,
-        points: [
-          'Um clique no nome do paciente mostra toda a jornada dele na clínica.',
-          'Ficha, chegada e código da empresa no topo.',
-          'Cada sala de destino com o seu status. A sala é definida quando o profissional chama o paciente.',
-        ],
-        legend: [
-          { label: 'Finalizado', tone: 'success' },
-          { label: 'Em atendimento', tone: 'warning' },
-          { label: 'Aguardando', tone: 'neutral' },
-        ],
+        title: 'Roteiro de atendimento',
+        screenLabel: 'fluxo de exames',
+        image: fluxoExames,
+        description:
+          'Com base nos exames previstos, o sistema organiza automaticamente o roteiro de atendimento, direcionando cada exame para a fila da sua respectiva especialidade.',
       },
     ],
   },
   {
-    id: 'especialidades',
-    label: 'Especialidades',
-    icon: medkitOutline,
-    features: [
-      {
-        title: 'Fluxo de exames',
-        image: fluxoExames,
-        points: [
-          'Cada exame fica ligado à especialidade que o realiza.',
-          'Os exames da ficha montam sozinhos o roteiro do paciente.',
-          'Meta de tempo e tolerância definidas por especialidade, na mesma tela.',
-          'Especialidade vinculada e dependência: uma etapa pode finalizar junto com outra ou só ser liberada após a conclusão da especialidade de que depende.',
-          'Cadastro em massa: exames importados por planilha modelo, além do cadastro direto na tela.',
-        ],
-      },
-      {
-        title: 'Acesso às filas',
-        image: acessoFilas,
-        points: [
-          'O profissional escolhe a especialidade e entra na fila de pacientes.',
-          'Vê só o que tem permissão para acessar.',
-          'Link personalizado abre direto na fila dele: menos cliques, nenhum acesso indevido.',
-        ],
-      },
-      {
-        title: 'Cockpit do especialista',
-        image: cockpit,
-        points: [
-          'Tudo em uma tela: profissional, sala, grupo de especialidades e total do dia.',
-          'Filtro por grupo: grupos criados a partir das especialidades existentes.',
-          'Ações em um clique: chamar, chamar novamente, não atendido e finalizar.',
-          'Atendimento bloqueado sinalizado enquanto outra etapa não termina.',
-        ],
-      },
-    ],
+    id: 'painel',
+    label: 'Painel de Chamadas',
+    icon: tvOutline,
+    kind: 'panel',
+    features: [],
   },
   {
     id: 'gestao',
@@ -171,7 +176,7 @@ export const featureGroups: FeatureGroup[] = [
         title: 'Dashboard diário',
         image: dashboard,
         points: [
-          'Duas visões: Atendimento e Gestão de Tempo, por dia, período ou mês.',
+          'Duas visões: Atendimento e Gestão de Produtividade, por dia, período ou mês.',
           'Senhas geradas, em atendimento, aguardando, finalizadas e canceladas.',
           'Por especialidade: atendidos por sala, Aguardando, Disponíveis e botão Grupos.',
           'Ao passar o mouse: atendidos, aguardando, tempo médio e ociosidade por profissional.',
@@ -192,7 +197,7 @@ export const featureGroups: FeatureGroup[] = [
         ],
       },
       {
-        title: 'Gestão de Tempo',
+        title: 'Gestão de Produtividade',
         image: gestaoTempo,
         points: [
           'Tempo médio, mínimo e máximo por recepcionista e profissional.',
@@ -232,6 +237,9 @@ export const featureGroups: FeatureGroup[] = [
 ];
 
 export const tvPanel = {
+  title: 'Painel de Chamadas',
+  text: 'Senha, painel e chamada conectados para um atendimento mais ágil e organizado.',
+  /** Tela real do painel do sistema. */
   image: painelTv,
   features: [
     'Senha, nome, sala e andar em destaque',
@@ -239,13 +247,6 @@ export const tvPanel = {
     'Nome falado duas vezes',
     'Pausa de 5 segundos',
     'Rechamada ilimitada',
-  ],
-  /** Chamadas de demonstração exibidas no painel animado (dados fictícios). */
-  demoCalls: [
-    { senha: 'N109', nome: 'Paciente A', sala: 'Sala 1', andar: 'Térreo' },
-    { senha: 'P042', nome: 'Paciente B', sala: 'Audiometria', andar: '1º andar' },
-    { senha: 'N110', nome: 'Paciente C', sala: 'Laboratório', andar: 'Térreo' },
-    { senha: 'E007', nome: 'Paciente D', sala: 'Clínico 2', andar: '1º andar' },
   ],
 };
 
@@ -258,6 +259,55 @@ export const differentials = [
   { title: 'Gestão por metas', text: 'Farol de tempo por profissional, grupos e multiunidade.' },
 ];
 
+/** Gestão do Agendamento (módulo 3). */
+export const scheduling = {
+  eyebrow: 'Duas visões. Um objetivo.',
+  title: 'Transforme sua agenda em resultados.',
+  lead: 'Sua agenda monitorada. Sua operação mais eficiente.',
+  viewsIntro: 'Com integração ao SOC, permite visualizar:',
+  views: [
+    {
+      icon: peopleOutline,
+      title: 'Efetividade da operação',
+      text: 'Quanto a equipe consegue ocupar e otimizar a agenda disponível.',
+    },
+    {
+      icon: businessOutline,
+      title: 'Efetividade do cliente',
+      text: 'Quanto as empresas cumprem os agendamentos realizados.',
+    },
+  ],
+  journeyTitle: 'A jornada do agendamento',
+  journey: [
+    {
+      icon: calendarOutline,
+      title: 'Gestão da disponibilidade',
+      text: 'Visualize a quantidade de horários disponíveis e a capacidade de atendimento da operação.',
+    },
+    {
+      icon: timeOutline,
+      title: 'Gestão dos agendamentos',
+      text: 'Acompanhe os horários agendados e a ocupação da agenda, com integração ao SOC.',
+    },
+    {
+      icon: checkmarkDoneOutline,
+      title: 'Gestão do comparecimento',
+      text: 'Monitore presença, faltas (no-show) e atrasos, identificando oportunidades de melhoria.',
+    },
+    {
+      icon: barChartOutline,
+      title: 'Indicadores de efetividade',
+      text: 'Avalie a produtividade de quem realiza os agendamentos e o índice de comparecimento das empresas.',
+    },
+  ],
+};
+
+/**
+ * "Quem já utiliza". Para incluir um cliente, adicione-o em `clients`
+ * (logo opcional: importe a imagem em src/assets e passe em `logo`).
+ */
+export const clients: { name: string; logo?: string }[] = [{ name: 'Doctor’s' }];
+
 export const caseStudy = {
   eyebrow: 'Case Doctor’s',
   title: 'Tempo de permanência do paciente dentro da clínica',
@@ -265,23 +315,11 @@ export const caseStudy = {
   note: 'Resultado medido após a implantação do SIGA na Doctor’s',
 };
 
-export const roadmap = [
-  {
-    icon: timeOutline,
-    title: 'Hora de agendamento do SOC na fila',
-    text: 'O horário na agenda do SOC passa a definir a prioridade e a ordem de atendimento.',
-  },
-  {
-    icon: peopleOutline,
-    title: 'Nome social',
-    text: 'Na ficha e no painel, para um atendimento mais respeitoso e inclusivo.',
-  },
-  {
-    icon: micOutline,
-    title: 'Chamada personalizável',
-    text: 'Voz do painel ligada ou desligada, com opção de voz masculina ou feminina.',
-  },
-];
+/**
+ * Depoimentos — a seção só aparece quando houver ao menos um.
+ * Ex.: { quote: '…', name: 'Marcela', role: 'Recepção', client: 'Doctor’s', module: 'Gestão de Filas' }
+ */
+export const testimonials: { quote: string; name: string; role?: string; client: string; module?: string }[] = [];
 
 export const asoMotivators = [
   {
@@ -349,16 +387,14 @@ export const clientExperience = {
  * Contato — troque os "xxxx" pelas informações reais.
  * whatsapp: só dígitos com DDI e DDD (ex.: '5511999999999') — ativa o botão flutuante e o card.
  * email: ativa o envio do formulário (abre o e-mail do visitante já preenchido).
- * supportUrl: endereço do sistema de gestão (área de suporte/chamados) usado pelo botão "Login".
+ * supportUrl: endereço do sistema de gestão (área de suporte/chamados) usado pelo botão "Suporte".
  */
 export const contact = {
   whatsapp: 'xxxx',
-  phone: 'xxxx',
   email: 'xxxx',
-  address: ['Unidade Praia Grande', 'Av. São Paulo, 707 - Guilhermina', 'CEP: 11701-665'],
   supportUrl: 'https://kybera.com.br',
   title: 'Entre em Contato',
-  text: 'Estamos sempre disponíveis para ouvir suas ideias, esclarecer dúvidas e encontrar as melhores soluções para a gestão do seu atendimento.',
+  text: 'Estamos sempre disponíveis para ouvir suas ideias, esclarecer dúvidas e encontrar as melhores soluções para a gestão da sua operação.',
   /** Redes do "Siga-nos" — deixe url vazia para mostrar o ícone sem link. */
   social: [
     { network: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/doctorspraiagrande/' },
@@ -374,7 +410,7 @@ export const isPending = (v: string): boolean => !v || /x{3,}/i.test(v);
 export const invite = {
   eyebrow: 'Gostou do que viu?',
   title: 'Vamos levar o SIGA para a sua operação.',
-  text: 'Agende uma demonstração e veja, com os seus próprios fluxos, como reduzir filas, ganhar controle sobre o ASO e entregar mais rápido ao seu cliente.',
+  text: 'Agende uma demonstração e veja, com os seus próprios fluxos, como reduzir filas, ganhar controle sobre o ASO e a agenda e entregar mais rápido ao seu cliente.',
   primary: 'Agendar demonstração',
   secondary: 'Conversar no WhatsApp',
 };

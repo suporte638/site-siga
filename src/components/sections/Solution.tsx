@@ -1,76 +1,70 @@
-import { useGSAP } from '@gsap/react';
 import { IonIcon } from '@ionic/react';
-import { motion } from 'motion/react';
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react';
 import type { Variants } from 'motion/react';
-import { useRef } from 'react';
-import type { ReactElement } from 'react';
+import type { PointerEvent, ReactElement } from 'react';
 
-import { lifecycle, pillars } from '../../data/content';
-import { gsap, useScroll } from '../../lib/scroll';
+import { differentials, pillars, solution } from '../../data/content';
 import SectionHeading from '../SectionHeading';
 
+const ease = [0.22, 1, 0.36, 1] as const;
 const list: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
 const item: Variants = {
   hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 };
 
-export default function Solution(): ReactElement {
-  const timeline = useRef<HTMLOListElement>(null);
-  const { scroller } = useScroll();
+/** Card com inclinação 3D e brilho que segue o cursor (motion). */
+function TiltCard({ index, title, text }: { index: number; title: string; text: string }) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const gx = useMotionValue(50);
+  const gy = useMotionValue(50);
+  const srx = useSpring(rx, { stiffness: 220, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 220, damping: 18 });
+  const glow = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgb(31 95 196 / 12%), transparent 60%)`;
 
-  // Linha do ciclo de vida que se preenche com a rolagem; cada etapa "acende" ao ser alcançada.
-  useGSAP(
-    () => {
-      if (!scroller) return;
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          '.lifecycle__progress',
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: timeline.current, start: 'top 70%', end: 'bottom 60%', scrub: 0.6 },
-          },
-        );
-        gsap.utils.toArray<HTMLElement>('.lifecycle__step').forEach((step) => {
-          gsap.from(step.querySelector('.lifecycle__card'), {
-            x: 40,
-            autoAlpha: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: step, start: 'top 80%', once: true },
-          });
-          gsap.to(step, {
-            scrollTrigger: {
-              trigger: step,
-              start: 'top 62%',
-              toggleClass: { targets: step, className: 'is-active' },
-            },
-          });
-        });
-      });
-      mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.set('.lifecycle__progress', { scaleY: 1 });
-        gsap.utils.toArray<HTMLElement>('.lifecycle__step').forEach((s) => s.classList.add('is-active'));
-      });
-      return () => mm.revert();
-    },
-    { scope: timeline, dependencies: [scroller] },
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    ry.set((px - 0.5) * 10);
+    rx.set((0.5 - py) * 10);
+    gx.set(px * 100);
+    gy.set(py * 100);
+  };
+  const onLeave = () => {
+    rx.set(0);
+    ry.set(0);
+  };
+
+  return (
+    <motion.li
+      className="diff-card"
+      style={{ rotateX: srx, rotateY: sry, backgroundImage: glow }}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.7, delay: (index % 3) * 0.08, ease }}
+    >
+      <span className="diff-card__num">{String(index + 1).padStart(2, '0')}</span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </motion.li>
   );
+}
 
+export default function Solution(): ReactElement {
   return (
     <section id="solucao" className="section section--white">
       <div className="container">
-        <SectionHeading
-          eyebrow="Solução"
-          title="Mais visibilidade, menos esforço, mais controle."
-          lead="Da senha ao último exame, cada etapa fica visível, registrada e mensurável."
-        />
+        <SectionHeading eyebrow="Solução" title={solution.title} lead={solution.lead} />
+        <p className="pillars__intro">{solution.intro}</p>
 
         <motion.ul
-          className="pillars"
+          className="pillars pillars--4"
           variants={list}
           initial="hidden"
           whileInView="show"
@@ -86,33 +80,15 @@ export default function Solution(): ReactElement {
             </motion.li>
           ))}
         </motion.ul>
+      </div>
 
-        <div className="lifecycle">
-          <div className="lifecycle__intro">
-            <SectionHeading
-              eyebrow="Visão geral"
-              title="Ciclo de vida do atendimento"
-              lead="Seis etapas conectadas, da recepção à gestão — tudo em tempo real."
-            />
-          </div>
-
-          <ol ref={timeline} className="lifecycle__list">
-            <span className="lifecycle__track" aria-hidden="true">
-              <span className="lifecycle__progress" />
-            </span>
-            {lifecycle.map((step, i) => (
-              <li key={step.title} className="lifecycle__step">
-                <span className="lifecycle__dot" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="lifecycle__card">
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <div className="container">
+        <SectionHeading eyebrow="Diferenciais" title="Uma solução personalizável, flexível e amigável" />
+        <ul className="diff-grid">
+          {differentials.map((d, i) => (
+            <TiltCard key={d.title} index={i} title={d.title} text={d.text} />
+          ))}
+        </ul>
       </div>
     </section>
   );

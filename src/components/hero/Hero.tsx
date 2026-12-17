@@ -125,9 +125,9 @@ export default function Hero(): ReactElement {
               size="large"
               fill="outline"
               color="light"
-              onClick={() => scrollToSection('resultados')}
+              onClick={() => scrollToSection('clientes')}
             >
-              Ver resultados
+              Quem já utiliza
             </IonButton>
           </div>
           <ul className="hero__tagline">
@@ -140,7 +140,7 @@ export default function Hero(): ReactElement {
 
       <button
         className="hero__scroll"
-        onClick={() => scrollToSection('solucao')}
+        onClick={() => scrollToSection('quem-somos')}
         aria-label="Rolar para a próxima seção"
       >
         <span />
