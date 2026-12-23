@@ -19,12 +19,9 @@ export default function ScheduleModule(): ReactElement {
           title={scheduling.title}
           lead={
             <>
-              <span className="impact-line">
-                {scheduling.impact[0]}
-                <strong>{scheduling.impact[1]}</strong>
-                {scheduling.impact[2]}
-              </span>
-              {scheduling.lead}
+              {scheduling.lead[0]}
+              <br />
+              {scheduling.lead[1]}
             </>
           }
         />

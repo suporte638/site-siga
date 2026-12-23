@@ -262,10 +262,9 @@ export const differentials = [
 /** Gestão do Agendamento (módulo 3). */
 export const scheduling = {
   eyebrow: 'Gestão do Agendamento',
-  /** Frase de impacto: as duas partes com o mesmo peso. */
+  /** Frase de impacto em destaque; o complemento vem como texto normal. */
   title: 'Duas visões. Um objetivo.',
-  impact: ['Transforme sua ', 'agenda', ' em resultados.'],
-  lead: 'Sua agenda monitorada. Sua operação mais eficiente.',
+  lead: ['Transforme sua agenda em resultados.', 'Sua agenda monitorada. Sua operação mais eficiente.'],
   viewsIntro: 'Com integração ao SOC, permite visualizar:',
   views: [
     {

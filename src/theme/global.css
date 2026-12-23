@@ -1463,21 +1463,6 @@ ion-button[size='large'] {
   color: var(--siga-ink);
 }
 
-.impact-line {
-  display: block;
-  margin-bottom: 12px;
-  font-family: var(--siga-font-display);
-  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--siga-ink);
-}
-
-.impact-line strong {
-  color: var(--siga-blue-600);
-}
-
 /* =========================================================
    Quem Somos
    ========================================================= */
