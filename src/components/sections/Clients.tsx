@@ -97,7 +97,7 @@ export default function Clients(): ReactElement {
         <ul className="clients">
           {clients.map((c) => (
             <li key={c.name} className="client-logo">
-              {c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}
+              {c.logo ? <img src={c.logo} alt={`Logo ${c.name}`} loading="lazy" /> : <span>{c.name}</span>}
             </li>
           ))}
         </ul>

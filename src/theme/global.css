@@ -314,7 +314,9 @@ ion-button[size='large'] {
   font-size: 0.95rem;
   color: var(--siga-text);
   white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .site-header__submenu button:hover,
@@ -692,7 +694,9 @@ ion-button[size='large'] {
   border-radius: var(--siga-radius-lg);
   background: var(--siga-bg);
   border: 1px solid var(--siga-border);
-  transition: box-shadow 0.4s var(--siga-ease-out), border-color 0.4s;
+  transition:
+    box-shadow 0.4s var(--siga-ease-out),
+    border-color 0.4s;
 }
 
 .pillar:hover {
@@ -1200,7 +1204,9 @@ ion-button[size='large'] {
   border-radius: 18px;
   background: #0b1424;
   border: 10px solid #1a2333;
-  box-shadow: var(--siga-shadow-lg), inset 0 0 0 1px rgb(255 255 255 / 5%);
+  box-shadow:
+    var(--siga-shadow-lg),
+    inset 0 0 0 1px rgb(255 255 255 / 5%);
   overflow: hidden;
 }
 
@@ -1393,15 +1399,15 @@ ion-button[size='large'] {
   display: grid;
   place-items: center;
   min-width: 200px;
-  height: 88px;
-  padding: 16px 32px;
+  height: 150px;
+  padding: 18px 36px;
   border-radius: var(--siga-radius-lg);
   background: #fff;
   border: 1px solid var(--siga-border);
 }
 
 .client-logo img {
-  max-height: 56px;
+  height: 112px;
   width: auto;
 }
 
@@ -1455,6 +1461,21 @@ ion-button[size='large'] {
 
 .testimonial__by strong {
   color: var(--siga-ink);
+}
+
+.impact-line {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--siga-font-display);
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--siga-ink);
+}
+
+.impact-line strong {
+  color: var(--siga-blue-600);
 }
 
 /* =========================================================
@@ -1835,7 +1856,13 @@ ion-button[size='large'] {
   height: 900px;
   margin-left: -450px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, rgb(31 95 196 / 45%), rgb(217 98 28 / 25%), rgb(122 182 72 / 18%), rgb(31 95 196 / 45%));
+  background: conic-gradient(
+    from 0deg,
+    rgb(31 95 196 / 45%),
+    rgb(217 98 28 / 25%),
+    rgb(122 182 72 / 18%),
+    rgb(31 95 196 / 45%)
+  );
   filter: blur(100px);
   opacity: 0.55;
 }

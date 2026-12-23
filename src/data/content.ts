@@ -261,8 +261,10 @@ export const differentials = [
 
 /** Gestão do Agendamento (módulo 3). */
 export const scheduling = {
-  eyebrow: 'Duas visões. Um objetivo.',
-  title: 'Transforme sua agenda em resultados.',
+  eyebrow: 'Gestão do Agendamento',
+  /** Frase de impacto: as duas partes com o mesmo peso. */
+  title: 'Duas visões. Um objetivo.',
+  impact: ['Transforme sua ', 'agenda', ' em resultados.'],
   lead: 'Sua agenda monitorada. Sua operação mais eficiente.',
   viewsIntro: 'Com integração ao SOC, permite visualizar:',
   views: [
@@ -304,9 +306,9 @@ export const scheduling = {
 
 /**
  * "Quem já utiliza". Para incluir um cliente, adicione-o em `clients`
- * (logo opcional: importe a imagem em src/assets e passe em `logo`).
+ * (logo opcional: coloque a imagem em public/ e passe o caminho em `logo`).
  */
-export const clients: { name: string; logo?: string }[] = [{ name: 'Doctor’s' }];
+export const clients: { name: string; logo?: string }[] = [{ name: 'Doctor’s', logo: '/doctors-svg.svg' }];
 
 export const caseStudy = {
   eyebrow: 'Case Doctor’s',
