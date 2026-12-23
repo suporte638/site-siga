@@ -14,7 +14,17 @@ export default function ScheduleModule(): ReactElement {
       <ModuleBanner index={3} title="Gestão do Agendamento" />
 
       <div className="container">
-        <SectionHeading eyebrow={scheduling.eyebrow} title={scheduling.title} lead={scheduling.lead} />
+        <SectionHeading
+          eyebrow={scheduling.eyebrow}
+          title={scheduling.title}
+          lead={
+            <>
+              {scheduling.lead[0]}
+              <br />
+              {scheduling.lead[1]}
+            </>
+          }
+        />
 
         <p className="pillars__intro">{scheduling.viewsIntro}</p>
         <ul className="views">
