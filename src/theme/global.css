@@ -2138,6 +2138,24 @@ ion-button[size='large'] {
   text-align: center;
 }
 
+.contact-form__notice--error {
+  background: #fde8e6;
+  color: var(--siga-red-600);
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.contact-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* =========================================================
    WhatsApp flutuante
    ========================================================= */

@@ -392,7 +392,7 @@ export const clientExperience = {
  */
 export const contact = {
   whatsapp: 'xxxx',
-  email: 'xxxx',
+  email: 'contato@sigagestaointegrada.com.br',
   supportUrl: 'https://kybera.com.br',
   title: 'Entre em Contato',
   text: 'Estamos sempre disponíveis para ouvir suas ideias, esclarecer dúvidas e encontrar as melhores soluções para a gestão da sua operação.',

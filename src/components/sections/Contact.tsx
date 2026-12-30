@@ -64,7 +64,8 @@ export default function Contact(): ReactElement {
   const root = useRef<HTMLElement>(null);
   const { scroller } = useScroll();
   const [phone, setPhone] = useState('');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
+  const [sending, setSending] = useState(false);
 
   const hasWhatsapp = !isPending(contact.whatsapp);
   const hasEmail = !isPending(contact.email);
@@ -84,25 +85,43 @@ export default function Contact(): ReactElement {
     { scope: root, dependencies: [scroller] },
   );
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const name = `${f.get('nome') ?? ''} ${f.get('sobrenome') ?? ''}`.trim();
-    const text = [
-      `Nome: ${name}`,
-      `E-mail: ${f.get('email') ?? ''}`,
-      `Telefone: ${phone}`,
-      '',
-      String(f.get('mensagem') ?? ''),
-    ].join('\n');
+    if (sending) return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const payload = {
+      nome: String(f.get('nome') ?? ''),
+      sobrenome: String(f.get('sobrenome') ?? ''),
+      email: String(f.get('email') ?? ''),
+      telefone: phone,
+      mensagem: String(f.get('mensagem') ?? ''),
+      empresa_site: String(f.get('empresa_site') ?? ''),
+    };
 
-    if (hasEmail) {
-      const subject = encodeURIComponent(`SIGA - Contato de ${name}`);
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
-    } else if (hasWhatsapp) {
-      window.open(`https://wa.me/${digits(contact.whatsapp)}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    } else {
-      setNotice('Obrigado! O envio de mensagens será ativado em breve.');
+    setSending(true);
+    setNotice(null);
+    try {
+      const resp = await fetch('/api/contato', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = (await resp.json().catch(() => null)) as { ok?: boolean; mensagem?: string } | null;
+      if (resp.ok && data?.ok) {
+        form.reset();
+        setPhone('');
+        setNotice({ type: 'ok', text: data.mensagem ?? 'Mensagem enviada! Em breve entraremos em contato.' });
+      } else {
+        throw new Error(data?.mensagem);
+      }
+    } catch (err) {
+      const fallback = hasEmail
+        ? `Não foi possível enviar agora. Tente novamente ou escreva para ${contact.email}.`
+        : 'Não foi possível enviar agora. Tente novamente em instantes.';
+      setNotice({ type: 'error', text: err instanceof Error && err.message ? err.message : fallback });
+    } finally {
+      setSending(false);
     }
   };
 
@@ -146,8 +165,16 @@ export default function Contact(): ReactElement {
           </div>
         </div>
 
-        <form className="contact-form" onSubmit={onSubmit}>
+        <form className="contact-form" onSubmit={onSubmit} aria-busy={sending}>
           <h3 className="contact-form__title">Envie uma mensagem</h3>
+
+          {/* Campo isca para robôs: invisível para pessoas */}
+          <div className="contact-form__hp" aria-hidden="true">
+            <label>
+              Empresa (site)
+              <input name="empresa_site" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
 
           <div className="contact-form__row">
             <label>
@@ -189,17 +216,20 @@ export default function Contact(): ReactElement {
             <span>
               Mensagem <em>*</em>
             </span>
-            <textarea name="mensagem" required rows={5} placeholder="Como podemos ajudar você?" />
+            <textarea name="mensagem" required maxLength={4000} rows={5} placeholder="Como podemos ajudar você?" />
           </label>
 
-          <button type="submit" className="contact-form__submit">
-            Enviar mensagem
+          <button type="submit" className="contact-form__submit" disabled={sending}>
+            {sending ? 'Enviando…' : 'Enviar mensagem'}
             <IonIcon icon={paperPlaneOutline} aria-hidden="true" />
           </button>
 
           {notice && (
-            <p className="contact-form__notice" role="status">
-              {notice}
+            <p
+              className={`contact-form__notice${notice.type === 'error' ? ' contact-form__notice--error' : ''}`}
+              role={notice.type === 'error' ? 'alert' : 'status'}
+            >
+              {notice.text}
             </p>
           )}
         </form>
